@@ -1,0 +1,155 @@
+[rust_core]
+	#Use compiled rust_core native library via Java 21-25 FFM for 3D A*, recipe DAG, memory, and voice DSP.
+	useRustFfm = true
+	#Automatically spawn persistent companion bots from moderntekkit-roster.properties when the server starts.
+	autoSpawnPersistentBots = true
+	#Number of persistent bots to auto-spawn on server startup (default 3: Ada, Steve, Brock).
+	# Default: 3
+	# Range: 0 ~ 16
+	persistentBotCount = 3
+	#Keep AI companion bots silent in chat unless a player explicitly speaks to them (default true).
+	silentUnlessSpokenTo = true
+	#Display active AI companion bots in the multiplayer TAB player list (default true).
+	showBotsInTabList = true
+	#Sync active AI companion bot positions to JourneyMap minimap & fullscreen map markers (default true).
+	showBotsOnMinimap = true
+
+[ollama]
+	#Local server Ollama base URL (fallback when client offload is disabled or offline).
+	url = "http://127.0.0.1:11434"
+	#Dedicated ATM10 Qwen3.5-4B model (fits GTX 1060 6GB at Q4_K_M; or use qwen3:0.6b/1.7b on tight RAM).
+	model = "atm10-qwen:4b"
+	#Route bot LLM inference to a client PC's Ollama server first to free 100% of server RAM/VRAM for ATM10.
+	clientOffloadEnabled = false
+	#Optional client PC Ollama base URL (e.g. http://<CLIENT_IP>:11434). Can also be changed live with /bot offload <url>.
+	clientOffloadUrl = ""
+	#Model to request on the client PC Ollama endpoint (e.g. atm10-qwen:4b or qwen3.5:9b).
+	clientOffloadModel = "atm10-qwen:4b"
+	#Fast failover timeout in seconds before falling back from client offload to local server Ollama.
+	# Default: 8
+	# Range: 2 ~ 30
+	clientOffloadTimeoutSeconds = 8
+	#Enforce Ollama native JSON Schema grammar constraints on bot planning responses.
+	useJsonSchema = true
+	#Context cap (3072 matches atm10-qwen:4b Modelfile for zero HDD reloads on GTX 1060 6GB).
+	# Default: 3072
+	# Range: 1024 ~ 16384
+	numCtx = 3072
+	#Minimum seconds between autonomous LLM strategic planning calls per bot.
+	# Default: 30
+	# Range: 5 ~ 600
+	planIntervalSeconds = 45
+	#Ticks before an identical quiet bot log line may repeat (default 1200 = 60s).
+	# Default: 1200
+	# Range: 20 ~ 72000
+	quietLogCooldownTicks = 1200
+
+[voice]
+	#Bridge Simple Voice Chat 48kHz audio through Rust VAD/resampler into local Whisper.
+	voiceBridgeEnabled = true
+	#Path to local whisper-cli executable (optional).
+	whisperCliPath = "moderntekkit-voice/whisper-cli.exe"
+	#Path to local ggml whisper model (optional).
+	whisperModelPath = "moderntekkit-voice/ggml-base.en.bin"
+
+[beta_survival]
+	#Default for /gamerule betaNoHunger: disable hunger bar and heal directly from food (independent of sprint).
+	betaNoHungerDefault = true
+	#Default for /gamerule betaNoSprint: disable sprinting for classic Beta pace (independent of hunger).
+	betaNoSprintDefault = false
+	#Default for /gamerule betaCombat: remove 1.9 attack cooldown, crits, and sprint knockback.
+	betaCombatDefault = false
+
+[pack_options]
+	#Enable whole-tree felling (Timber).
+	timberEnabled = true
+	#Default Timber mode per player: always, sneak, off.
+	timberDefaultMode = "always"
+	#Require an axe in main hand for Timber.
+	timberNeedsAxe = true
+	#Support modded ATM10 trees (Regions Unexplored, Twilight Forest, Aether, Eternal Starlight, Archwood, Menril, Edelwood, Mangrove, Nether stems).
+	timberModdedTrees = true
+	#Allow Timber on extra-large / giant 2x2+ and >64-log trees (up to 384 connected logs). Off by default so massive modded trees stay manual unless opted in.
+	timberGiantTrees = false
+	#Allow Timber to fell vanilla & modded giant mushrooms.
+	timberGiantMushrooms = true
+	#House-safety guard: require at least 2 natural leaves/caps attached to the trunk before felling.
+	timberRequireLeaves = true
+	#Clear connected non-persistent natural leaves around felled trees so modded canopies do not float.
+	timberClearLeaves = true
+	#Place a Death Chest holding player items on death.
+	deathChestEnabled = true
+	#Prevent hostile mob spawns near players holding torches, glowstone, lava, or emissive blocks.
+	heldLightEnabled = true
+	#Ore drop multiplier for vanilla + all modded ores (0.0 to 4.0, 1.0 = normal).
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	worldOreMultiplier = 1.0
+	#Other underground block deposit multiplier (dirt, gravel, clay, sand, quicksoil; 0.0 to 4.0, 1.0 = normal).
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	worldBlocksMultiplier = 1.0
+	#World structure & dungeon density multiplier (0.0 to 4.0, 1.0 = normal).
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	worldStructuresMultiplier = 1.0
+	#Hostile mob spawn multiplier (0.0 to 4.0, 1.0 = normal).
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	worldMobMultiplier = 1.0
+	#Dungeon chest & mob loot multiplier (0.0 to 4.0, 1.0 = normal).
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	worldLootMultiplier = 1.0
+	#Enable /sethome, /home, /back, /spawn, /tpa, /tpaccept.
+	essentialsEnabled = true
+	#Enable /f factions and chunk land claims (off by default).
+	factionsEnabled = false
+
+[pure_ai_learning]
+	#Drive companion bots 100% from raw AI motor outputs online (default false: 3-Layer Hybrid with selective 0.8B micro-AI is recommended; overnight still uses Pure-AI automatically).
+	pureAiModeDefault = false
+	#Chain-of-Action 3-Layer Hybrid: in normal Hybrid mode, hand off dynamic-range combat and idle/explore micro-foraging to minecraft-qwen:0.8b while 4B + Rust FFM + NeoForge Capabilities handle pathing, crafting, and machines (default true).
+	selectiveMicroAi = true
+	#Fast lightweight model used for Pure-AI raw motor control (e.g. atm10-pureai:0.8b or minecraft-qwen:0.8b; falls back to ollama.model).
+	pureAiModel = "minecraft-qwen:0.8b"
+	#Minimum server ticks between Pure-AI motor decisions when players are online (10 = 2 Hz).
+	# Default: 10
+	# Range: 4 ~ 40
+	pureAiDecisionIntervalTicks = 10
+	#Automatically record verified-reward (state, action, reward, next_state) episodes to JSONL for sleep-cycle recursive training.
+	replayRecordingEnabled = true
+	#Also record anonymized human player gameplay transitions as imitation-learning demonstrations.
+	recordPlayerDemos = true
+	#Directory for JSONL verified replay episodes (relative to game/server root or absolute path).
+	replayOutputDir = "moderntekkit-replay"
+	#Allow persistent bots to keep running Pure-AI training loops and recording episodes when 0 human players are online (default false; toggle anytime with /bot overnight).
+	overnightTrainingEnabled = false
+	#Maximum number of bots active simultaneously during overnight 0-player server training (keeps 4-core server CPUs smooth).
+	# Default: 2
+	# Range: 1 ~ 8
+	overnightMaxActiveBots = 2
+	#Ticks between Pure-AI motor chunks during overnight 0-player training (20 = 1 Hz).
+	# Default: 20
+	# Range: 8 ~ 100
+	overnightStepIntervalTicks = 20
+	#Radius in blocks around each bot's spawn anchor during overnight training so bots never wander into unloaded chunks.
+	# Default: 40
+	# Range: 12 ~ 96
+	overnightArenaRadius = 40
+	#Dynamic combat engagement range (blocks) for standard melee hostiles (default 8.0).
+	# Default: 8.0
+	# Range: 4.0 ~ 32.0
+	microAiCombatRange = 8.0
+	#Dynamic combat engagement range (blocks) for mid-range ranged/explosive hostiles like skeletons, creepers, witches, shulkers (default 16.0).
+	# Default: 16.0
+	# Range: 6.0 ~ 48.0
+	microAiRangedRange = 16.0
+	#Dynamic combat engagement range (blocks) for bosses and high-HP threats (maxHealth >= 60, e.g. Warden, Twilight/Aether/Cataclysm bosses; default 32.0).
+	# Default: 32.0
+	# Range: 12.0 ~ 64.0
+	microAiBossRange = 32.0
+	#Max variable combat range (blocks) for long-range artillery/flyers (Ghasts, Blazes, Dragons, Withers, high-follow-range mobs) and active attackers with line of sight (default 64.0, up to 100.0).
+	# Default: 64.0
+	# Range: 24.0 ~ 100.0
+	microAiLongRange = 64.0

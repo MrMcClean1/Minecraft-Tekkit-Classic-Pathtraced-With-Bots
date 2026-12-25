@@ -1,0 +1,17 @@
+[vulkan_rt]
+	#Enable Path B Vulkan Hardware-RT + FSR3 path tracer (toggle in-game with F6).
+	enabled = true
+	#Automatically yield to Iris Shaders (Path A) if Iris is loaded and GPU lacks hardware RT.
+	autoYieldToIris = true
+	#Path tracing bounce count (1-6).
+	# Default: 3
+	# Range: 1 ~ 6
+	maxBounces = 3
+	#Maximum dirty 16x16x16 chunk sections packed via Rust FFM per frame.
+	# Default: 8
+	# Range: 1 ~ 64
+	sectionsPerFrameBudget = 8
+	#FSR3 upscaling mode: native, quality, balanced, performance.
+	fsr3Quality = "quality"
+	#Use NVIDIA Shader Execution Reordering (vkpath_ser.spv) when supported.
+	useNvidiaSer = true
